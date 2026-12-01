@@ -13,6 +13,19 @@
         }
       }
     },
+    "es": {
+      "$act": {
+        "$day": {
+          ".read": "$act.matches(/^[a-z0-9-]{1,24}$/) && $day.matches(/^\\d{4}-\\d{2}-\\d{2}$/)",
+          "$group": {
+            "$dev": {
+              ".write": "$act.matches(/^[a-z0-9-]{1,24}$/) && $day.matches(/^\\d{4}-\\d{2}-\\d{2}$/) && $group.matches(/^[A-Za-z0-9-]{1,24}$/) && $dev.matches(/^[a-z0-9]{4,12}$/)",
+              ".validate": "newData.hasChildren(['group', 'dev', 'ts', 'ex']) && newData.child('group').val() == $group && newData.child('dev').val() == $dev && newData.child('ts').isNumber()"
+            }
+          }
+        }
+      }
+    },
     "messages": {
       "$day": {
         ".read": "$day.matches(/^\\d{4}-\\d{2}-\\d{2}$/)",
